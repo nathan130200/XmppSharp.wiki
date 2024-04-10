@@ -1,4 +1,4 @@
-# To declare custom elements you must follow the following steps:
+To declare custom elements you must follow the following steps:
 
 ***
 
