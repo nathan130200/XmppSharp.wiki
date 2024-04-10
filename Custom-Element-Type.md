@@ -31,7 +31,15 @@ public class ServerInfo : XElement
 {
     public ServerInfo() : base(Namespace.CryOnline + "setserver")
     {
+        // implement rest of element properties & methods.
 
+        public long MemoryUsage
+        {
+            get => this.GetAttributeValue<long>("memory_usage");
+            set => this.SetAttribute<long>("memory_usage", value);
+        }
+
+        // other methods & properties.
     }
 }
 ```
