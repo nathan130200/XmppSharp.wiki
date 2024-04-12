@@ -35,8 +35,8 @@ public class ServerInfo : XElement
 
         public long MemoryUsage
         {
-            get => this.GetAttributeValue<long>("memory_usage");
-            set => this.SetAttributeValue<long>("memory_usage", value);
+            get => this.GetAttr<long>("memory_usage");
+            set => this.SetAttr<long>("memory_usage", value);
         }
 
         // other methods & properties.
