@@ -2,10 +2,10 @@ To declare custom elements you must follow the following steps:
 
 ***
 
-1. Create a class that will represent your element and extend the XElement class on it.
+1. Create a class that will represent your element and extend the `XmppSharp.Dom.Element` class on it.
 
 ```cs
-public class ServerInfo : XElement
+public class ServerInfo : Element
 {
 
 }
@@ -14,9 +14,9 @@ public class ServerInfo : XElement
 2. Now add a public, parameterless constructor and invoke the base class constructor containing the local name of the element and optionally with namespace.
 
 ```cs
-public class ServerInfo : XElement
+public class ServerInfo : Element
 {
-    public ServerInfo() : base(Namespace.CryOnline + "setserver")
+    public ServerInfo() : base("setserver", Namespace.CryOnline) // qualified name, namespace URI
     {
 
     }
@@ -27,9 +27,9 @@ public class ServerInfo : XElement
 
 ```cs
 [XmppTag("setserver", "urn:cryonline:k01")]
-public class ServerInfo : XElement
+public class ServerInfo : Element
 {
-    public ServerInfo() : base(Namespace.CryOnline + "setserver")
+    public ServerInfo() : base("setserver", Namespace.CryOnline)
     {
         // implement rest of element properties & methods.
 
@@ -45,7 +45,7 @@ public class ServerInfo : XElement
 ```
 
 4. Now register the element type in the `ElementFactory` anywhere in your application: `ElementFactory.RegisterType(typeof(ServerInfo));`
-    - Or if you prefer, you can register directly through the assembly and `ElementFactory` will search the assembly looking for all classes that inherit from the `XElement` class and have the `XmppTag` attribute: `ElementFactory.RegisterTypes(myAssembly)`.
+    - Or if you prefer, you can register directly through the assembly and `ElementFactory` will search the assembly looking for all classes that inherit from the `Element` class and have the `XmppTag` attribute: `ElementFactory.RegisterTypes(myAssembly)`.
 
 
 ***
@@ -58,4 +58,4 @@ public class ServerInfo : XElement
 
 - For other constructors in the class, don't forget to call `this()` in the class itself to correctly initialize the element name.
 
-- Elements qualified by a namespace and prefix, just add the Xmlns:prefix to the list of attributes, XElement can read it correctly.
+- Elements qualified by a namespace and prefix, just add the Xmlns:prefix to the list of attributes.
