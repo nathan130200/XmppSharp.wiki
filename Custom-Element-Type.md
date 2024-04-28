@@ -35,8 +35,8 @@ public class ServerInfo : Element
 
         public long MemoryUsage
         {
-            get => this.GetAttr<long>("memory_usage");
-            set => this.SetAttr<long>("memory_usage", value);
+            get => this.GetAttributeValue("memory_usage", 0L);
+            set => this.SetAttributeValue("memory_usage", value);
         }
 
         // other methods & properties.
